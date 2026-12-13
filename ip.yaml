@@ -1,10 +1,11 @@
 name: cv32e40p
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: sv
 identity:
-  slug: cv32e40p-tapeout-foreign
+  slug: cv32e40p-openxirang-foreign
   display_name: CV32E40P
   summary: PULP's RV32 core with the CORE-V extensions, taken as a black box.
   category: processor
@@ -19,37 +20,59 @@ contract:
     shape: none
     aw: 32
     dw: 32
+socket:
+  kind: core
+  tier: M
+  iface: RegManager
+  coherent: false
 params:
-  # 上游把这些开关声明成 int 而不是 1 位，所以它们是取值不是布尔。
-  # 量程是照上游文档给的，好让矩阵真的两档都走一遍
   corevPulp:
     type: int
     default: 0
-    range: [0, 1]
+    range:
+    - 0
+    - 1
   corevCluster:
     type: int
     default: 0
-    range: [0, 1]
+    range:
+    - 0
+    - 1
   fpu:
     type: int
     default: 0
-    range: [0, 1]
+    range:
+    - 0
+    - 1
   fpuAddmulLat:
     type: int
     default: 0
-    range: [0, 2]
+    range:
+    - 0
+    - 2
   fpuOthersLat:
     type: int
     default: 0
-    range: [0, 2]
+    range:
+    - 0
+    - 2
   zfinx:
     type: int
     default: 0
-    range: [0, 1]
+    range:
+    - 0
+    - 1
   numMhpmcounters:
     type: int
     default: 1
-    range: [0, 29]
+    range:
+    - 0
+    - 29
+test:
+  noarea:
+  - numMhpmcounters
+  - fpuAddmulLat
+  - fpuOthersLat
 emit:
 - kind: foreign
   lang: sv
@@ -86,53 +109,77 @@ emit:
   - third_party/cv32e40p/rtl/vendor/pulp_platform_common_cells/src/rr_arb_tree.sv
   - third_party/cv32e40p/rtl/vendor/pulp_platform_common_cells/src/lzc.sv
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_pkg.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/clk/rtl/gated_clk_cell.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ctrl.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_ff1.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_pack_single.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_prepare.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_round_single.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_special.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_srt_single.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fdsu/rtl/pa_fdsu_top.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_dp.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_frbus.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/vendor/opene906/E906_RTL_FACTORY/gen_rtl/fpu/rtl/pa_fpu_src_type.v
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_divsqrt_th_32.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_classifier.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_rounding.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_cast_multi.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_fma_multi.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_noncomp.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_opgroup_fmt_slice.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_opgroup_multifmt_slice.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_opgroup_block.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/vendor/pulp_platform_fpnew/src/fpnew_top.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - path: third_party/cv32e40p/rtl/cv32e40p_fp_wrapper.sv
-    when: {fpu: 1}
+    when:
+      fpu: 1
   - third_party/cv32e40p/rtl/cv32e40p_top.sv
   - third_party/cv32e40p/bhv/cv32e40p_sim_clock_gate.sv
   defines:
@@ -159,7 +206,6 @@ emit:
     active: low
     sync: true
   ports:
-  # 取指与访存各一条 OBI：req/gnt/rvalid，PULP 自己那套开放总线接口
   - endpoint: instr
     kind: transaction
     role: manager
@@ -170,7 +216,6 @@ emit:
     role: manager
     profile: obi
     prefix: data_
-  # 中断按 CLIC 的形状：一条 32 位向量进来，应答与编号出去
   - endpoint: irq
     kind: event
     role: sink
@@ -178,7 +223,6 @@ emit:
       irq: irq_i
       ack: irq_ack_o
       id: irq_id_o
-  # 调试握手：请求进来，三个状态出去
   - endpoint: debug
     kind: physical
     type: Cv32DebugPins
@@ -200,11 +244,6 @@ emit:
   - 存储口是 OBI，不是 AXI；要挂总线得在外面加桥
   - corevCluster 要 corevPulp 一起开，上游文档如此
   - 上游不带预编译固件，所以这一版没有上游测试，只有逐点展开与声明回执
-test:
-  noarea:
-  - numMhpmcounters
-  - fpuAddmulLat
-  - fpuOthersLat
 targets:
   foreign:
     driver: foreign
