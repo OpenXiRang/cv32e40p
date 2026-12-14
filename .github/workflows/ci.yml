@@ -6,4 +6,4 @@ jobs:
     permissions:
       contents: write
     with:
-      apt: verilator
+      apt: verilator gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf

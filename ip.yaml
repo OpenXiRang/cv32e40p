@@ -69,10 +69,14 @@ params:
     - 0
     - 29
 test:
-  noarea:
-  - numMhpmcounters
-  - fpuAddmulLat
-  - fpuOthersLat
+  upstream:
+  - name: smoke
+    task: smoke
+    timeout: 180
+  - name: rtos
+    task: rtos
+    timeout: 240
+    when: null
 emit:
 - kind: foreign
   lang: sv
@@ -259,12 +263,7 @@ sched:
       req_to_rsp: false
       rdy_to_req: false
       rsp_to_req: false
-
 tasks:
   smoke:
     run: bash htest/smoke.sh
-test:
-  upstream:
-  - name: smoke
-    task: smoke
-    timeout: 180
+  rtos: bash htest/rtos_boot.sh
