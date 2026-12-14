@@ -13,7 +13,7 @@ identity:
   - riscv
   ip_family: cv32e40p
   integration_profile: []
-  maturity: planned
+  maturity: simulated
 contract:
   version: 1
   ctrl:
@@ -259,3 +259,12 @@ sched:
       req_to_rsp: false
       rdy_to_req: false
       rsp_to_req: false
+
+tasks:
+  smoke:
+    run: bash htest/smoke.sh
+test:
+  upstream:
+  - name: smoke
+    task: smoke
+    timeout: 180
